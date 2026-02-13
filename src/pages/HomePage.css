@@ -1,0 +1,251 @@
+.home-page {
+  font-family: 'Arial', sans-serif;
+  color: #333;
+  overflow-x: hidden;
+}
+
+@font-face {
+  font-family: 'Rama Gothic';
+  src: url(../assets/Rama-Gothic.ttf) format('truetype');
+}
+
+.home-page{
+  font-family: 'Rama Gothic', sans-serif;
+}
+
+.hero {
+  background: url('../assets/Logo_hero.png') no-repeat center top;
+  height: 300px; /* fixe la hauteur */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* centre verticalement le contenu */
+  align-items: center;     /* centre horizontalement */
+  text-align: center;
+  background-size: contain; /* logo visible sans crop ni flou */
+  width: calc(100% - 40px);
+  padding: 10px 20px;
+  margin: -70px auto 0; /* center horizontally with auto margins */
+  box-sizing: border-box; /* ensure padding included in width */
+  color: white;
+}
+
+.hero button {
+  margin-top: 250px;
+  padding: 10px 20px;
+  background-color: #ff69b4;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'Rama Gothic', sans-serif;
+  font-size: 16px;
+  border-color: #333;
+  border-width: 2px;
+}
+
+.btn-grad {
+  background-image: linear-gradient(to right, #DD5E89 0%, #F7BB97 51%, #DD5E89 100%);
+  margin: 10px;
+  padding: 15px 45px;
+  border-color: #333;
+  border-width: 2px;
+  text-align: center;
+  text-transform: uppercase;
+  transition: 0.5s;
+  background-size: 200% auto;
+  color: white;
+  box-shadow: 0 0 20px #eee;
+  border-radius: 10px;
+  display: inline-block; /* mieux pour les boutons inline dans le hero */
+  cursor: pointer;
+  font-size: 16px;
+  border: none;
+}
+
+.btn-grad:hover {
+  background-position: right center; /* gradient animé */
+  color: #fff;
+  text-decoration: none;
+}
+
+.prestations h3{
+  text-align: center;
+  font-weight: light;
+  color: #2d2d2d;
+  padding: 0px 20px 20px 20px;
+  margin-bottom: 20px;
+}
+
+/* Boutons sociaux génériques */
+.socialBtn {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background-color: transparent;
+  position: relative;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all .3s;
+}
+
+.socialBtn .svgContainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  backdrop-filter: blur(0); /* plus de flou si tu veux enlever l’ellipse */
+  border-radius: 10px;
+  transition: all .3s;
+  border: none; /* supprime la bordure grise si tu veux juste le SVG */
+  padding: 0 10px;
+}
+
+.socialBtn .BG {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  border-radius: 18px;
+  pointer-events: none;
+  transition: all .3s;
+  background: #f09433;
+  background: -moz-linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  background: -webkit-linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+  background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+  filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#f09433', endColorstr='#bc1888',GradientType=1 );
+}
+
+/* Hover pour tous les boutons sociaux */
+.socialBtn:hover .BG {
+  transform: rotate(35deg);
+  transform-origin: bottom;
+}
+
+.socialBtn:hover .svgContainer {
+  background-color: rgba(156, 156, 156, 0.2); /* léger effet sur hover */
+}
+
+
+.socials {
+  display: flex;
+  justify-content: center; /* centre horizontalement */
+  gap: 15px; /* espace entre les boutons */
+  margin-bottom: 20px; /* espace avec le reste */
+}
+
+h2 {
+  text-align: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: bold;
+  margin-top: 40px;
+}
+
+.prestations .cards {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin: 40px 0;
+}
+
+.card {
+  text-align: center;
+  width: 200px;
+}
+
+.card p {
+  font-size: 14px;
+  color: #3e3e3e;
+  margin-top: -30px;
+
+}
+.card img {
+  width: 90%;
+  height: 300px;
+  border-radius: 10px;
+  padding: auto;
+}
+
+.carousel {
+  position: relative;
+  width: 90%;
+  height: 300px;
+  margin: 0 auto;
+  overflow: hidden;
+  padding-bottom: 36px; /* reserve space for dots */
+}
+
+.carousel-img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 90%;
+  height: 300px;
+  transform: translateX(-50%) scale(1.05);
+  object-fit: cover;
+  border-radius: 10px;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.carousel-img.active {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  pointer-events: auto;
+}
+
+.carousel-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 5;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ccc;
+}
+
+.dot.active {
+  background: #ff69b4;
+}
+
+
+.about {
+  background-color: #f7f7f7;
+  padding: 40px 20px;
+  text-align: center;
+  justify-content: center;
+}
+
+.footer {
+  background-color: #333;
+  color: white;
+  text-align: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.about li {
+  list-style: none;
+  padding: 5px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.about ul {
+  padding-left: 0;
+  margin: 0 auto;
+}

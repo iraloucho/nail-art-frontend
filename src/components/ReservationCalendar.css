@@ -1,0 +1,6 @@
+.reserved-date {
+  background: #ff6b6b !important;
+  color: white !important;
+  border-radius: 10%;
+  pointer-events: none;
+}
